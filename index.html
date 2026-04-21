@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Unit Standard 22750 - Mastery Quiz</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 40px auto; padding: 20px; background-color: #f0f2f5; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #1a365d; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        .input-group { margin-bottom: 25px; background: #eef2f7; padding: 15px; border-radius: 8px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        input[type="text"] { width: 100%; padding: 10px; border: 1px solid #cbd5e0; border-radius: 5px; box-sizing: border-box; }
+        .question-block { margin-bottom: 20px; padding: 15px; border-left: 5px solid #3498db; background: #fdfdfd; }
+        .question-text { font-weight: 600; margin-bottom: 10px; display: block; }
+        select { width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #cbd5e0; cursor: pointer; }
+        button { background-color: #2c5282; color: white; padding: 15px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 1.1rem; width: 100%; transition: 0.3s; margin-top: 20px; }
+        button:hover { background-color: #1a365d; }
+        #report-card { display: none; margin-top: 30px; padding: 20px; border-radius: 8px; background: #fff; border: 2px solid #2c5282; }
+        .feedback-item { margin-bottom: 15px; padding: 10px; border-radius: 5px; }
+        .improvement-tip { background: #fffaf0; border-left: 4px solid #ed8936; padding: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Advanced Formal Writing Assessment</h1>
+    <p><em>Unit Standard 22750: Write a crafted text for a specified resource.</em></p>
+
+    <div class="input-group">
+        <label for="studentName">Student Full Name:</label>
+        <input type="text" id="studentName" placeholder="Enter your name here...">
+    </div>
+
+    <div id="quiz-form">
+        <div class="question-block" data-category="perspective">
+            <span class="question-text">1. Which sentence follows the "Robot Rule" (3rd Person)?</span>
+            <select id="q1">
+                <option value="">--Select--</option>
+                <option value="0">I believe the data is wrong.</option>
+                <option value="1">The data appears to be inconsistent.</option>
+                <option value="0">We found that the data was wrong.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="perspective">
+            <span class="question-text">2. Replace: "I interviewed the manager."</span>
+            <select id="q2">
+                <option value="">--Select--</option>
+                <option value="1">An interview was conducted with the manager.</option>
+                <option value="0">Me and the manager had an interview.</option>
+                <option value="0">I decided to interview the manager.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="perspective">
+            <span class="question-text">3. "In my opinion, the results are good." -> Rewrite this:</span>
+            <select id="q3">
+                <option value="">--Select--</option>
+                <option value="0">I think the results are good.</option>
+                <option value="1">The findings indicate a positive outcome.</option>
+                <option value="0">The writer thinks the results are cool.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="hedging">
+            <span class="question-text">4. Which phrase is an example of "Hedging"?</span>
+            <select id="q4">
+                <option value="">--Select--</option>
+                <option value="0">This will definitely happen.</option>
+                <option value="1">It is probable that...</option>
+                <option value="0">This is 100% true.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="hedging">
+            <span class="question-text">5. Why do we use hedging in research?</span>
+            <select id="q5">
+                <option value="">--Select--</option>
+                <option value="1">To show we understand there may be other factors or exceptions.</option>
+                <option value="0">Because we aren't sure of our facts and want to hide it.</option>
+                <option value="0">To make the report longer and harder to read.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="hedging">
+            <span class="question-text">6. Which is a hedged version of "Coffee makes you stay awake"?</span>
+            <select id="q6">
+                <option value="">--Select--</option>
+                <option value="0">Coffee always keeps people awake.</option>
+                <option value="1">Evidence suggests caffeine consumption may reduce sleepiness.</option>
+                <option value="0">Everyone knows coffee stops sleep.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="tone">
+            <span class="question-text">7. Select the formal sentence:</span>
+            <select id="q7">
+                <option value="">--Select--</option>
+                <option value="0">The results were pretty awesome, bro.</option>
+                <option value="1">The results were statistically significant.</option>
+                <option value="0">The results were okay, I guess.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="tone">
+            <span class="question-text">8. Which of these is a contraction (to be avoided)?</span>
+            <select id="q8">
+                <option value="">--Select--</option>
+                <option value="0">Cannot</option>
+                <option value="1">Didn't</option>
+                <option value="0">Will not</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="tone">
+            <span class="question-text">9. Which emotional word should be removed from a report?</span>
+            <select id="q9">
+                <option value="">--Select--</option>
+                <option value="1">Disgusting</option>
+                <option value="0">Frequent</option>
+                <option value="0">Observed</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="formatting">
+            <span class="question-text">10. First time using an abbreviation:</span>
+            <select id="q10">
+                <option value="">--Select--</option>
+                <option value="1">World Health Organisation (WHO)</option>
+                <option value="0">WHO (World Health Organisation)</option>
+                <option value="0">WHO</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="formatting">
+            <span class="question-text">11. Second time using the same abbreviation:</span>
+            <select id="q11">
+                <option value="">--Select--</option>
+                <option value="1">WHO</option>
+                <option value="0">World Health Organisation (WHO)</option>
+                <option value="0">The Health Group</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="synthesis">
+            <span class="question-text">12. "The kids hated the food." Rewrite formally:</span>
+            <select id="q12">
+                <option value="">--Select--</option>
+                <option value="1">The participants expressed dissatisfaction with the provided meals.</option>
+                <option value="0">The children thought the food was gross.</option>
+                <option value="0">Participants didn't like the food at all.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="synthesis">
+            <span class="question-text">13. "I'll show that the project was a total waste of time." Rewrite:</span>
+            <select id="q13">
+                <option value="">--Select--</option>
+                <option value="0">I will show the project was a waste.</option>
+                <option value="1">The findings indicate that the project did not meet its objectives.</option>
+                <option value="0">The project was a huge failure for everyone.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="synthesis">
+            <span class="question-text">14. Formal reports use:</span>
+            <select id="q14">
+                <option value="">--Select--</option>
+                <option value="1">Evidence-based recommendations.</option>
+                <option value="0">Personal feelings and guesses.</option>
+                <option value="0">Slang to sound "cool" to the reader.</option>
+            </select>
+        </div>
+
+        <div class="question-block" data-category="synthesis">
+            <span class="question-text">15. Final Rule: Accuracy over Emotion. Which is best?</span>
+            <select id="q15">
+                <option value="">--Select--</option>
+                <option value="0">It was a nightmare to collect the data.</option>
+                <option value="1">Data collection presented several logistical challenges.</option>
+                <option value="0">Collecting data was really, really hard.</option>
+            </select>
+        </div>
+
+        <button onclick="calculateResults()">Submit Final Report</button>
+    </div>
+
+    <div id="report-card">
+        <h2 id="report-title">Research Readiness Report</h2>
+        <p><strong>Student:</strong> <span id="display-name"></span></p>
+        <p><strong>Score:</strong> <span id="display-score"></span>/15</p>
+        <hr>
+        <div id="feedback-content"></div>
+    </div>
+</div>
+
+<script>
+    function calculateResults() {
+        const name = document.getElementById('studentName').value || "Student";
+        let score = 0;
+        let categories = { perspective: 0, hedging: 0, tone: 0, formatting: 0, synthesis: 0 };
+        
+        for(let i=1; i<=15; i++) {
+            let val = document.getElementById('q' + i).value;
+            let cat = document.getElementById('q' + i).parentElement.getAttribute('data-category');
+            if(val === '1') {
+                score++;
+                categories[cat]++;
+            }
+        }
+
+        document.getElementById('quiz-form').style.display = 'none';
+        document.getElementById('report-card').style.display = 'block';
+        document.getElementById('display-name').innerText = name;
+        document.getElementById('display-score').innerText = score;
+
+        let feedbackHTML = "<h3>Personalized Feedback & Improvement Plan</h3>";
+
+        if(categories.perspective < 3) {
+            feedbackHTML += `<div class='feedback-item'>❌ <strong>Perspective Issue:</strong> You are still using "I" or "Me". 
+            <div class='improvement-tip'><strong>Action:</strong> In your research, search for the word "I" using Ctrl+F. Replace those sentences by starting with "The data shows..." or "The participants noted..."</div></div>`;
+        }
+
+        if(categories.hedging < 3) {
+            feedbackHTML += `<div class='feedback-item'>❌ <strong>Hedging Issue:</strong> Your writing is too "certain." 
+            <div class='improvement-tip'><strong>Action:</strong> Avoid words like "always," "never," or "proves." Use "tends to," "suggests," or "appears to." This protects your academic reputation!</div></div>`;
+        }
+
+        if(categories.tone < 3) {
+            feedbackHTML += `<div class='feedback-item'>❌ <strong>Tone Issue:</strong> You used contractions (didn't) or slang. 
+            <div class='improvement-tip'><strong>Action:</strong> Scan your draft for apostrophes. If it's a contraction, expand it (e.g., Change "can't" to "cannot"). Remove all adjectives that sound like "feelings" (e.g., amazing, terrible).</div></div>`;
+        }
+
+        if(score === 15) {
+            feedbackHTML = "<div class='feedback-item' style='color:green'><strong>Excellent!</strong> You are ready to write your formal report. You have mastered the third-person perspective and formal precision.</div>";
+        }
+
+        document.getElementById('feedback-content').innerHTML = feedbackHTML;
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
